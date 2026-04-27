@@ -267,3 +267,43 @@ body {
         border: 1px solid #333;
     }
 }
+
+
+/* Clase que activará el JS */
+.nav__list.active {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%; /* Justo debajo del header */
+    left: 0;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    padding: 20px 0;
+    border-bottom: 1px solid #b30000;
+}
+
+
+// Seleccionamos los elementos necesarios
+const menuToggle = document.querySelector('.menu-toggle');
+const navList = document.querySelector('.nav__list');
+const navLinks = document.querySelectorAll('.nav__list a');
+const yearSpan = document.getElementById('year');
+
+// 1. Funcionalidad del Menú Hamburguesa
+menuToggle.addEventListener('click', () => {
+    // Intercambia la clase 'active'
+    navList.classList.toggle('active');
+});
+
+// 2. Cerrar el menú automáticamente al hacer clic en un enlace (para móvil)
+navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+        navList.classList.remove('active');
+    });
+});
+
+// 3. Bonus: Colocar el año actual en el footer automáticamente
+if (yearSpan) {
+    yearSpan.textContent = new Date().getFullYear();
+    }
+    
